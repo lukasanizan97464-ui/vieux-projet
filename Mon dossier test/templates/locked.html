@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Compte verrouillé</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    p {
+      margin: 12px 0;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 12px 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    a {
+      color: #007BFF;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    strong {
+      color: #d9534f;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Accès temporairement bloqué</h1>
+
+    <p>Pour protéger votre compte, nous avons temporairement bloqué les connexions après plusieurs tentatives infructueuses.</p>
+
+    {% if remaining %}
+      <p>Durée restante estimée : <strong>{{ remaining }}</strong></p>
+    {% endif %}
+
+    <p>Que faire ?</p>
+    <ul>
+      <li>Attendre la fin du blocage</li>
+      <li>Utiliser <a href="{{ url_for('forgot') }}">Mot de passe oublié</a></li>
+      <li>Contacter le support (admin)</li>
+    </ul>
+
+    <p><a href="{{ url_for('login') }}">Retour à la connexion</a></p>
+  </div>
+
+</body>
+</html>

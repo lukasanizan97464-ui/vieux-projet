@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard - Logs</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    table { width:100%; border-collapse: collapse; }
+    th,td { border:1px solid #ddd; padding:8px; }
+    th { background:#f3f3f3; }
+    .actions { display:flex; gap:8px; }
+  </style>
+</head>
+<body>
+  <h1>Logs de connexion</h1>
+  <form id="filter">
+    <label>IP: <input name="ip"></label>
+    <label>Utilisateur: <input name="user"></label>
+    <label>Période:
+      <select name="period">
+        <option value="1h">Dernière heure</option>
+        <option value="24h">24h</option>
+        <option value="7d">7 jours</option>
+      </select>
+    </label>
+    <button type="submit">Filtrer</button>
+    <button type="button" onclick="exportCSV()">Exporter CSV</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr><th>Timestamp</th><th>IP</th><th>Utilisateur</th><th>Action</th><th>Résultat</th><th>Actions</th></tr>
+    </thead>
+    <tbody id="logs-body">
+      <!-- Chargé dynamiquement -->
+    </tbody>
+  </table>
+
+  <script>
+    async function loadLogs(){
+      // fetch('/api/logs?limit=50') ...
+      // pour demo, on insère une ligne fictive
+      const body = document.getElementById('logs-body');
+      body.innerHTML = '<tr><td>2025-09-30 12:34</td><td>1.2.3.4</td><td>alice</td><td>login</td><td>échec</td><td class="actions"><button>Bloquer IP</button><button>Voir</button></td></tr>';
+    }
+    function exportCSV(){ alert('Téléchargement CSV'); }
+    loadLogs();
+  </script>
+</body>
+</html>

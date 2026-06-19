@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Bienvenue !</title>
+  <style>
+    body { background: #2d3142; color: #fff; font-family: 'Segoe UI',sans-serif; }
+    .box { background: #4f5d75; padding: 40px 30px; border-radius: 12px; box-shadow: 0 8px 32px #1115; width: 300px; margin: 80px auto;}
+    h2 { text-align:center; margin-bottom: 20px; }
+    .logout { text-align: center; margin-top: 20px;}
+    .logout a { color: #fff; text-decoration: underline;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Bienvenue, {{user}} !</h2>
+    <p>Vous êtes connecté.</p>
+    <div class="logout">
+      <a href="{{url_for('logout')}}">Se déconnecter</a>
+    </div>
+  </div>
+</body>
+</html>

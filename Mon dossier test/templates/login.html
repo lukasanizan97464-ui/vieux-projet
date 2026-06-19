@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Site test numéro 1</title>
+  <style>
+    body { background: #2d3142; color: #fff; font-family: 'Segoe UI',sans-serif; }
+    .login-box { background: #4f5d75; padding: 40px 30px; border-radius: 12px; box-shadow: 0 8px 32px #1115; width: 300px; margin: 80px auto;}
+    h2 { text-align:center; margin-bottom: 20px; }
+    input[type=text],input[type=password] { width: 100%; padding: 10px; margin: 8px 0 15px; border-radius: 6px; border: none; background: #fff; color:#222;}
+    input[type=submit] { background: #ef8354; color: #fff; border: none; padding: 10px 0; width: 100%; font-size: 1.1em; border-radius: 6px; cursor: pointer; }
+    .msg { margin-top:12px; text-align:center; font-size:1em;}
+    .good { color: #2ecc71; }
+    .bad { color: #ef5350; }
+    .logout { text-align: center; margin-top: 20px;}
+    .logout a { color: #fff; text-decoration: underline;}
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Connexion</h2>
+    <form method="post">
+      <input type="text" name="username" placeholder="Username" required autocomplete="off">
+      <input type="password" name="password" placeholder="Password" required autocomplete="off">
+      <input type="submit" value="Login">
+    </form>
+    {% if message %}
+    <div class="msg {{'good' if success else 'bad'}}">{{ message }}</div>
+    {% endif %}
+  </div>
+  {% if session.get('user') %}
+    <div class="logout">
+      Connecté en tant que <b>{{session['user']}}</b> &ndash; <a href="{{url_for('logout')}}">Se déconnecter</a>
+    </div>
+  {% endif %}
+</body>
+</html>

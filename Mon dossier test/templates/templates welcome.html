@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Bienvenue !</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #2d3142, #1b1e2f);
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: #4f5d75;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .box:hover {
+      transform: scale(1.02);
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-size: 24px;
+      color: #f3f3f3;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    .logout a {
+      display: inline-block;
+      padding: 10px 18px;
+      background-color: #ef8354;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .logout a:hover {
+      background-color: #d66f3a;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Bienvenue, {{ user }} !</h2>
+    <p>Vous êtes connecté.</p>
+    <div class="logout">
+      <a href="{{ url_for('logout') }}">Se déconnecter</a>
+    </div>
+  </div>
+</body>
+</html>

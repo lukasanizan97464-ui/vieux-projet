@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Logs de connexion</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #f9f9f9; }
+    .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.1); }
+    h1 { margin-top: 0; }
+    .msg.good { color: green; margin: 10px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #eee; }
+    input[type="text"] { flex: 1; padding: 6px; }
+    button { padding: 6px 12px; }
+    form { margin-top: 12px; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Logs de connexions (admin)</h1>
+
+    <!-- Message flash simulé -->
+    <ul>
+      <li class="msg good">Utilisateur débloqué avec succès.</li>
+    </ul>
+
+    <!-- Formulaire -->
+    <form method="post" action="/admin/unlock">
+      <label class="small">Débloquer utilisateur :</label>
+      <div style="display: flex; gap: 8px; margin-top: 6px;">
+        <input type="text" name="username" placeholder="Nom d'utilisateur">
+        <button type="submit">Débloquer</button>
+      </div>
+    </form>
+
+    <!-- Tableau des logs -->
+    <table aria-label="logs table">
+      <thead>
+        <tr>
+          <th>Timestamp (UTC)</th>
+          <th>IP</th>
+          <th>Utilisateur</th>
+          <th>Succès</th>
+          <th>Raison</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2025-09-30 14:22:10</td>
+          <td>192.168.0.1</td>
+          <td>admin</td>
+          <td>oui</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>2025-09-30 14:25:33</td>
+          <td>192.168.0.2</td>
+          <td>jean</td>
+          <td>non</td>
+          <td>Mot de passe incorrect</td>
+        </tr>
+        <tr>
+          <td>2025-09-30 14:30:12</td>
+          <td>192.168.0.3</td>
+          <td>marie</td>
+          <td>oui</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

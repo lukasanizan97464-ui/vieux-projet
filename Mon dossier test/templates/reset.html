@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Réinitialiser mot de passe</title>
+  <style>
+    body {
+      background: #2d3142;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .login-box {
+      background: #4f5d75;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px #1115;
+      width: 300px;
+      margin: 80px auto;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input[type=password] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 15px;
+      border-radius: 6px;
+      border: none;
+      background: #fff;
+      color: #222;
+    }
+    button {
+      background: #ef8354;
+      color: #fff;
+      border: none;
+      padding: 10px 0;
+      width: 100%;
+      font-size: 1.1em;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .msg {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 1em;
+    }
+    .good {
+      color: #2ecc71;
+    }
+    .bad {
+      color: #ef5350;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Réinitialisation du mot de passe</h2>
+    <form method="post">
+      <input name="password" type="password" placeholder="Nouveau mot de passe" required>
+      <button type="submit">Réinitialiser</button>
+    </form>
+    {% if message %}
+    <div class="msg {{'good' if success else 'bad'}}">{{ message }}</div>
+    {% endif %}
+  </div>
+</body>
+</html>
